@@ -1,0 +1,5 @@
+modele,mae_min,mae_ecart_type,r2
+moyenne (référence),124.992,3.116,-0.001
+linéaire : distance,11.02,0.73,0.991
+linéaire : distance et sens est/ouest,8.566,0.508,0.996
+"gradient boosting : distance, sens, modèle d'avion",8.262,0.379,0.995

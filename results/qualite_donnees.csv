@@ -1,0 +1,18 @@
+etape,controle,lignes,action
+pays,code pays hors format 2 majuscules,0,rejet
+pays,codes ISO utilisés mais absents de la table,11,ajout du pays réel (au lieu d'un pays fictif 'XX')
+villes,"doublons (nom, pays)",0,suppression
+villes,pays inconnu,0,rejet
+aéroports,codes IATA en double (clé primaire violée),27,"une ligne gardée par code, celle dont le pays concorde avec OurAirports"
+aéroports,pays inconnu,0,rejet
+aéroports,nom de ville vide,0,nom de l'aéroport utilisé comme ville
+aéroports,ville absente de la table des villes,16,création de 10 villes (le trigger d'origine supprimait l'aéroport)
+vols,compagnie marketing codée '#N/A',8289,rôle Marketing non renseigné (vol sans partage de code)
+vols,lignes strictement identiques,20,suppression
+vols,noms d'aéroport abîmés par l'encodage ('?'),6,retrouvés par motif
+vols,noms d'aéroport partagés par plusieurs codes,6,arbitrage OurAirports puis proximité (au lieu du premier trouvé)
+vols,noms d'aéroport introuvables,0,vols rejetés
+vols,départ et arrivée identiques,0,rejet
+enrichissement,aéroports desservis sans coordonnées,0,aucune
+mesures,vols dont les horaires ne sont cohérents que lus dans un fuseau commun,1682,130 liaisons relues dans un fuseau commun
+mesures,"durée nulle, négative ou incohérente avec la distance",552,"signalés (écart au modèle > 60 min), exclus des analyses de durée"
